@@ -1,0 +1,85 @@
+@use "variables" as *;
+@use "mixins" as *;
+@use "base";
+
+header {
+  @include flex();
+  background-color: #acacac;
+  height: 100px;
+  padding-inline: 5%;
+
+  .nav-list {
+    @include flex();
+
+    a {
+      font-size: 1.2rem;
+      font-weight: 700;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+}
+
+#checkboxId {
+  display: none;
+}
+
+.burgerBtn {
+  display: none;
+  position: relative;
+  z-index: 100;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.burgerBtn span {
+  width: 30px;
+  height: 4px;
+  background-color: $color-primary;
+  border-radius: 99px;
+  transition: all 0.25s;
+}
+
+#checkboxId:checked ~ .burgerBtn .span1 {
+  transform: rotate(45deg) translateY(12px);
+}
+#checkboxId:checked ~ .burgerBtn .span2 {
+  opacity: 0;
+}
+#checkboxId:checked ~ .burgerBtn .span3 {
+    transform: rotate(-45deg) translateY(-12px);
+}
+
+.mobile-nav {
+  width: 300px;
+  background-color: #ffffff;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 99;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateX(100%);
+  transition: all 0.2s linear;
+}
+
+.mobile-nav .nav-list {
+  flex-direction: column;
+}
+
+#checkboxId:checked ~ .mobile-nav {
+  transform: translateX(0);
+}
+
+@media (max-width: 700px) {
+  .nav {
+    display: none;
+  }
+  .burgerBtn {
+    display: flex;
+  }
+}
